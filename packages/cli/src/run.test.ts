@@ -37,3 +37,20 @@ describe("Run command", () => {
     }
   );
 });
+
+describe("Check command", () => {
+  it.each([
+    ["pnpm exec manypkg fix", "basic-pnpm"],
+    ["manypkg fix", "root-only"],
+  ])("suggests %s for %s", async (fixCommand: string, fixture: string) => {
+    const { code, stdout } = await spawn(require.resolve("../bin"), ["check"], {
+      cwd: f.copy(fixture),
+    });
+
+    expect(code).toBe(1);
+    const output = stripAnsi(stdout.toString());
+    expect(output).toContain(
+      `the above errors may be fixable with ${fixCommand}`
+    );
+  });
+});

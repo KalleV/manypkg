@@ -2,5 +2,9 @@
   "private": true,
   "name": "root-only",
   "description": "Nothing but the root project, a non-mono-repo",
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "dependencies": {
+    "z-fixture-dependency": "1.0.0",
+    "a-fixture-dependency": "1.0.0"
+  }
 }
