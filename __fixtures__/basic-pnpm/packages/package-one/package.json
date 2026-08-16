@@ -1,4 +1,8 @@
 {
   "name": "@manypkg/basic-pnpm-fixture-pkg-one",
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "dependencies": {
+    "z-fixture-dependency": "1.0.0",
+    "a-fixture-dependency": "1.0.0"
+  }
 }

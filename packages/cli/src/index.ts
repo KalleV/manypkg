@@ -24,6 +24,13 @@ let defaultOptions = {
   defaultBranch: "master",
 };
 
+const fixCommands: Record<string, string> = {
+  bun: "bunx manypkg fix",
+  npm: "npx manypkg fix",
+  pnpm: "pnpm exec manypkg fix",
+  yarn: "yarn manypkg fix",
+};
+
 let runChecks = (
   allWorkspaces: Map<string, Package>,
   rootWorkspace: RootPackage | undefined,
@@ -158,7 +165,8 @@ async function execCmd(args: string[]) {
 
     logger.success(`fixed workspaces!`);
   } else if (hasErrored) {
-    logger.info(`the above errors may be fixable with yarn manypkg fix`);
+    const fixCommand = fixCommands[tool.type] ?? "manypkg fix";
+    logger.info(`the above errors may be fixable with ${fixCommand}`);
     throw new ExitError(1);
   } else {
     logger.success(`workspaces valid!`);
